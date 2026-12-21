@@ -1,0 +1,40 @@
+<UserControl x:Class="ArcGISProMcpAddIn.UI.McpDockpaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="480" d:DesignWidth="340">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="ArcGIS Pro MCP Bridge v2.0" FontSize="15" FontWeight="Bold" />
+            <TextBlock Text="{Binding StatusText}" Margin="0,4,0,8" Foreground="DarkGreen" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <Button Content="{Binding ToggleButtonText}" Command="{Binding ToggleCommand}" Height="28"/>
+            <CheckBox Content="Allow Live ArcPy Script Execution"
+                      IsChecked="{Binding AllowArcPyExecution, Mode=TwoWay}"
+                      Margin="0,8,0,0"
+                      ToolTip="Controls whether arcgis_execute_arcpy can run custom Python/ArcPy code inside ArcGIS Pro."/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Header="Copy Client Config" Margin="0,0,0,10" Padding="6">
+            <StackPanel>
+                <Button Content="Copy VS Code (mcp.json)" Command="{Binding CopyVsCodeConfigCommand}" Margin="0,2" Height="26"/>
+                <Button Content="Copy Claude (claude_desktop_config.json)" Command="{Binding CopyClaudeConfigCommand}" Margin="0,2" Height="26"/>
+                <Button Content="Copy Antigravity (mcp_config.json)" Command="{Binding CopyAntigravityConfigCommand}" Margin="0,2" Height="26"/>
+            </StackPanel>
+        </GroupBox>
+
+        <DockPanel Grid.Row="2" Margin="0,0,0,4">
+            <TextBlock Text="Activity Log" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <Button Content="Clear" Command="{Binding ClearLogsCommand}" DockPanel.Dock="Right" HorizontalAlignment="Right" Padding="8,2"/>
+        </DockPanel>
+        <ListBox Grid.Row="3" ItemsSource="{Binding Logs}" FontFamily="Consolas" FontSize="11"/>
+    </Grid>
+</UserControl>

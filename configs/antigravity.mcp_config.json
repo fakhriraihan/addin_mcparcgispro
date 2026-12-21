@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "arcgis_pro": {
+      "command": "python",
+      "args": [
+        "d:\\EXPLORE\\addin_mcparcgispro\\mcp_bridge\\server.py"
+      ],
+      "env": {
+        "ARCGIS_MCP_URL": "http://127.0.0.1:50550"
+      }
+    }
+  }
+}

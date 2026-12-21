@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArcGIS defaultAssembly="ArcGISProMcpAddIn.dll"
+        defaultNamespace="ArcGISProMcpAddIn"
+        xmlns="http://schemas.esri.com/DADF/Registry"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
+  <AddInInfo id="{a7b8c9d0-1234-4e56-9abc-def012345678}" version="1.0.0" desktopVersion="3.3.0" product="ArcGISPro">
+    <Name>ArcGIS Pro MCP Bridge</Name>
+    <Description>Model Context Protocol (MCP) Add-In for connecting ArcGIS Pro to VS Code, Claude, and Antigravity.</Description>
+    <Image>Images\AddInDesktop32.png</Image>
+    <Author>ArcGISProMcpAddIn</Author>
+    <Company>OpenSource</Company>
+    <Date>2026-12-19</Date>
+    <Subject>Framework</Subject>
+  </AddInInfo>
+
+  <modules>
+    <insertModule id="ArcGISProMcpAddIn_Module" className="Module1" autoLoad="true" caption="MCP Bridge Module">
+      <tabs>
+        <tab id="ArcGISProMcpAddIn_Tab" caption="MCP Bridge">
+          <group refID="ArcGISProMcpAddIn_Group" />
+        </tab>
+      </tabs>
+      <groups>
+        <group id="ArcGISProMcpAddIn_Group" caption="MCP Server" appearsOnAddInTab="false">
+          <button refID="ArcGISProMcpAddIn_ShowDockpane" size="large" />
+          <button refID="ArcGISProMcpAddIn_ToggleServer" size="large" />
+        </group>
+      </groups>
+      <controls>
+        <button id="ArcGISProMcpAddIn_ShowDockpane"
+                caption="MCP Panel"
+                className="UI.ShowMcpDockpaneButton"
+                loadOnClick="true"
+                smallImage="Images\AddInDesktop16.png"
+                largeImage="Images\AddInDesktop32.png">
+          <tooltip heading="Open MCP Bridge Panel">View bridge status, logs, and copy MCP client configs for VS Code, Claude, and Antigravity.<disabledText /></tooltip>
+        </button>
+        <button id="ArcGISProMcpAddIn_ToggleServer"
+                caption="Start / Stop"
+                className="UI.ToggleServerButton"
+                loadOnClick="true"
+                smallImage="Images\AddInDesktop16.png"
+                largeImage="Images\AddInDesktop32.png">
+          <tooltip heading="Toggle MCP HTTP Bridge">Start or stop the local MCP HTTP bridge server.<disabledText /></tooltip>
+        </button>
+      </controls>
+      <dockPanes>
+        <dockPane id="ArcGISProMcpAddIn_Dockpane"
+                  caption="ArcGIS Pro MCP Bridge"
+                  className="UI.McpDockpaneViewModel"
+                  dock="group"
+                  dockWith="esri_core_contentsDockPane">
+          <content className="UI.McpDockpaneView" />
+        </dockPane>
+      </dockPanes>
+    </insertModule>
+  </modules>
+</ArcGIS>

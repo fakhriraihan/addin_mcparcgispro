@@ -1,0 +1,49 @@
+# .NET / C# / Visual Studio / ArcGIS Pro Add-In
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.cache
+*.esriAddinX
+*.proConfigX
+
+# Rust
+target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ArcGIS / GIS temporary & local output files
+*.lock
+*.gpkg-shm
+*.gpkg-wal
+*.bak
+out/
+output/
+
+# Secrets & local environment
+.env
+.env.*
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

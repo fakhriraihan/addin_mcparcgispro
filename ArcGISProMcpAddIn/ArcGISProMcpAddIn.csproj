@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>ArcGISProMcpAddIn</RootNamespace>
+    <AssemblyName>ArcGISProMcpAddIn</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+    <!-- Auto-detect ArcGIS Pro install path (override with -p:ArcGISProPath=...) -->
+    <ArcGISProPath Condition="'$(ArcGISProPath)' == ''">$([MSBuild]::GetRegistryValueFromView('HKEY_LOCAL_MACHINE\SOFTWARE\ESRI\ArcGISPro', 'InstallDir', null, RegistryView.Registry64))</ArcGISProPath>
+    <ArcGISProPath Condition="'$(ArcGISProPath)' == ''">C:\Program Files\ArcGIS\Pro\</ArcGISProPath>
+    <ArcGISProPath Condition="!HasTrailingSlash('$(ArcGISProPath)')">$(ArcGISProPath)\</ArcGISProPath>
+
+    <!-- Resolve Extension DLL locations across standard ArcGIS Pro 3.x layout & flat SDK folders -->
+    <_ProCoreDll Condition="Exists('$(ArcGISProPath)bin\Extensions\Core\ArcGIS.Desktop.Core.dll')">$(ArcGISProPath)bin\Extensions\Core\ArcGIS.Desktop.Core.dll</_ProCoreDll>
+    <_ProCoreDll Condition="'$(_ProCoreDll)' == ''">$(ArcGISProPath)bin\ArcGIS.Desktop.Core.dll</_ProCoreDll>
+
+    <_ProMappingDll Condition="Exists('$(ArcGISProPath)bin\Extensions\Mapping\ArcGIS.Desktop.Mapping.dll')">$(ArcGISProPath)bin\Extensions\Mapping\ArcGIS.Desktop.Mapping.dll</_ProMappingDll>
+    <_ProMappingDll Condition="'$(_ProMappingDll)' == ''">$(ArcGISProPath)bin\ArcGIS.Desktop.Mapping.dll</_ProMappingDll>
+
+    <_ProLayoutsDll Condition="Exists('$(ArcGISProPath)bin\Extensions\Layout\ArcGIS.Desktop.Layouts.dll')">$(ArcGISProPath)bin\Extensions\Layout\ArcGIS.Desktop.Layouts.dll</_ProLayoutsDll>
+    <_ProLayoutsDll Condition="'$(_ProLayoutsDll)' == '' And Exists('$(ArcGISProPath)bin\Extensions\Layouts\ArcGIS.Desktop.Layouts.dll')">$(ArcGISProPath)bin\Extensions\Layouts\ArcGIS.Desktop.Layouts.dll</_ProLayoutsDll>
+    <_ProLayoutsDll Condition="'$(_ProLayoutsDll)' == ''">$(ArcGISProPath)bin\ArcGIS.Desktop.Layouts.dll</_ProLayoutsDll>
+
+    <_ProEditingDll Condition="Exists('$(ArcGISProPath)bin\Extensions\Editing\ArcGIS.Desktop.Editing.dll')">$(ArcGISProPath)bin\Extensions\Editing\ArcGIS.Desktop.Editing.dll</_ProEditingDll>
+    <_ProEditingDll Condition="'$(_ProEditingDll)' == ''">$(ArcGISProPath)bin\ArcGIS.Desktop.Editing.dll</_ProEditingDll>
+
+    <_ProGpDll Condition="Exists('$(ArcGISProPath)bin\Extensions\GeoProcessing\ArcGIS.Desktop.GeoProcessing.dll')">$(ArcGISProPath)bin\Extensions\GeoProcessing\ArcGIS.Desktop.GeoProcessing.dll</_ProGpDll>
+    <_ProGpDll Condition="'$(_ProGpDll)' == ''">$(ArcGISProPath)bin\ArcGIS.Desktop.GeoProcessing.dll</_ProGpDll>
+
+    <_ProCatalogDll Condition="Exists('$(ArcGISProPath)bin\Extensions\Catalog\ArcGIS.Desktop.Catalog.dll')">$(ArcGISProPath)bin\Extensions\Catalog\ArcGIS.Desktop.Catalog.dll</_ProCatalogDll>
+    <_ProCatalogDll Condition="'$(_ProCatalogDll)' == ''">$(ArcGISProPath)bin\ArcGIS.Desktop.Catalog.dll</_ProCatalogDll>
+
+    <_ProExtDll Condition="Exists('$(ArcGISProPath)bin\Extensions\Core\ArcGIS.Desktop.Extensions.dll')">$(ArcGISProPath)bin\Extensions\Core\ArcGIS.Desktop.Extensions.dll</_ProExtDll>
+    <_ProExtDll Condition="'$(_ProExtDll)' == ''">$(ArcGISProPath)bin\ArcGIS.Desktop.Extensions.dll</_ProExtDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ArcGIS.Core">
+      <HintPath>$(ArcGISProPath)bin\ArcGIS.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.CoreHost">
+      <HintPath>$(ArcGISProPath)bin\ArcGIS.CoreHost.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Framework">
+      <HintPath>$(ArcGISProPath)bin\ArcGIS.Desktop.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Core">
+      <HintPath>$(_ProCoreDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Mapping">
+      <HintPath>$(_ProMappingDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Layouts">
+      <HintPath>$(_ProLayoutsDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Editing">
+      <HintPath>$(_ProEditingDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.GeoProcessing">
+      <HintPath>$(_ProGpDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Catalog">
+      <HintPath>$(_ProCatalogDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Extensions">
+      <HintPath>$(_ProExtDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AddInContent Include="Config.daml" />
+    <AddInContent Include="Images\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Config.daml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Images\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
