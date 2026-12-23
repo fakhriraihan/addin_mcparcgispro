@@ -103,7 +103,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
                 var rampName = GetString(args, "color_ramp");
                 var colorRamp = ResolveColorRamp(rampName);
 
-                CIMFeatureRenderer renderer;
+                CIMRenderer renderer;
                 switch (rendererType)
                 {
                     case "single":

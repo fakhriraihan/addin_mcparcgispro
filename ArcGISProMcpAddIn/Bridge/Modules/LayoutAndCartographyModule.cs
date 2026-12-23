@@ -356,18 +356,30 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
                             .FirstOrDefault(s => s.Name == "ArcGIS 2D")
                             ?? Project.Current?.GetItems<StyleProjectItem>().FirstOrDefault();
 
-                        StyleItem? surroundStyleItem = elemType switch
+                        MapSurroundInfo surroundInfo = elemType switch
                         {
-                            "north_arrow" => (StyleItem?)style?.SearchNorthArrows(styleQuery).FirstOrDefault()
-                                             ?? style?.SearchNorthArrows("").FirstOrDefault(),
-                            "scale_bar" => (StyleItem?)style?.SearchScaleBars(styleQuery).FirstOrDefault()
-                                           ?? style?.SearchScaleBars("").FirstOrDefault(),
-                            _ => (StyleItem?)style?.SearchLegends(styleQuery).FirstOrDefault()
-                                 ?? style?.SearchLegends("").FirstOrDefault()
+                            "north_arrow" => new NorthArrowInfo
+                            {
+                                MapFrameName = mf.Name,
+                                NorthArrowStyleItem = style?.SearchNorthArrows(styleQuery).FirstOrDefault()
+                                    ?? style?.SearchNorthArrows("").FirstOrDefault()
+                            },
+                            "scale_bar" => new ScaleBarInfo
+                            {
+                                MapFrameName = mf.Name,
+                                ScaleBarStyleItem = style?.SearchScaleBars(styleQuery).FirstOrDefault()
+                                    ?? style?.SearchScaleBars("").FirstOrDefault()
+                            },
+                            _ => new LegendInfo
+                            {
+                                MapFrameName = mf.Name,
+                                LegendStyleItem = style?.SearchLegends(styleQuery).FirstOrDefault()
+                                    ?? style?.SearchLegends("").FirstOrDefault()
+                            }
                         };
 
                         created = ElementFactory.Instance.CreateMapSurroundElement(
-                            layout, env, mf, surroundStyleItem, customName);
+                            layout, env, surroundInfo, customName);
                         break;
                     }
 

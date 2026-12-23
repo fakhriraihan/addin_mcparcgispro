@@ -278,7 +278,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
                                 {
                                     var centroid = GeometryEngine.Instance.Centroid(geom);
                                     dict["_centroid"] = new[] { centroid.X, centroid.Y };
-                                    dict["_geometry_json"] = GeometryEngine.Instance.ExportToJSON(JSONExportFlags.jsonExportSkipCRS, geom);
+                                    dict["_geometry_json"] = GeometryEngine.Instance.ExportToJson(JsonExportFlags.JsonExportSkipCRS, geom);
                                 }
                             }
 
@@ -334,7 +334,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
 
                 if (methodStr == "SWITCH")
                 {
-                    fl.SwitchSelection();
+                    fl.Select(new QueryFilter { WhereClause = "1=1" }, SelectionCombinationMethod.XOR);
                     return JsonResult(new { layer = fl.Name, method = "SWITCH", selectedCount = fl.SelectionCount });
                 }
 
@@ -529,7 +529,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
         {
             var action = RequireString(args, "action").ToLowerInvariant();
             var proj = Project.Current ?? throw new InvalidOperationException("No active project.");
-            var om = MapView.Active?.Map?.OperationManager ?? FrameworkApplication.OperationManager;
+            var om = MapView.Active?.Map?.OperationManager;
 
             switch (action)
             {
@@ -641,7 +641,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
 
             if (GetString(geomObj, "esri_json") is string rawEsri && !string.IsNullOrWhiteSpace(rawEsri))
             {
-                return GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, rawEsri);
+                return GeometryEngine.Instance.ImportFromJson(JsonImportFlags.JsonImportDefaults, rawEsri);
             }
 
             if (GetDouble(geomObj, "x") is double x && GetDouble(geomObj, "y") is double y)
@@ -653,7 +653,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
 
             if (geomObj["paths"] != null || geomObj["rings"] != null)
             {
-                return GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, geomObj.ToJsonString());
+                return GeometryEngine.Instance.ImportFromJson(JsonImportFlags.JsonImportDefaults, geomObj.ToJsonString());
             }
 
             return null;

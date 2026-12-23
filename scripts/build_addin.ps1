@@ -25,8 +25,9 @@ if (-not (Test-Path $fwDll)) {
     Write-Error "ArcGIS.Desktop.Framework.dll not found at '$fwDll'. Pass -ArcGISProPath '<path-to-ArcGIS-Pro>'."
 }
 
+$ArcGISProPathArg = $ArcGISProPath.TrimEnd('\', '/')
 Write-Host "Building ArcGISProMcpAddIn ($TargetFramework) using ArcGISProPath=$ArcGISProPath ..."
-dotnet build $ProjFile -c Release -p:TargetFramework="$TargetFramework" -p:ArcGISProPath="$ArcGISProPath"
+dotnet build $ProjFile -c Release -p:TargetFramework="$TargetFramework" -p:ArcGISProPath="$ArcGISProPathArg"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $OutDir = Join-Path $ProjDir "bin\Release\$TargetFramework"

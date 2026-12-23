@@ -144,7 +144,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
                 if (fullExtent)
                 {
                     var visibleLayers = mv.Map.GetLayersAsFlattenedList().Where(l => l.IsVisible).ToList();
-                    await mv.ZoomToAsync(visibleLayers, TimeSpan.FromMilliseconds(400)).ConfigureAwait(false);
+                    await mv.ZoomToAsync(visibleLayers, false, TimeSpan.FromMilliseconds(400)).ConfigureAwait(false);
                     return JsonResult(new { zoomedTo = "full_visible_extent", layerCount = visibleLayers.Count });
                 }
 

@@ -338,14 +338,14 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
                 var bmStr = RequireString(args, "basemap").ToLowerInvariant();
                 var bm = bmStr switch
                 {
-                    "imagery" => Basemap.Imagery,
+                    "imagery" or "satellite" => Basemap.Satellite,
                     "streets" => Basemap.Streets,
                     "darkgray" or "dark_gray" => Basemap.DarkGray,
-                    "lightgray" or "light_gray" or "gray" => Basemap.LightGray,
+                    "lightgray" or "light_gray" or "gray" => Basemap.Gray,
                     "oceans" => Basemap.Oceans,
                     "terrain" => Basemap.Terrain,
                     "nationalgeographic" => Basemap.NationalGeographic,
-                    "openstreetmap" or "osm" => Basemap.OpenStreetMaps,
+                    "openstreetmap" or "osm" => Basemap.OpenStreetMap,
                     "none" => Basemap.None,
                     _ => Basemap.Topographic
                 };

@@ -97,7 +97,7 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
                     {
                         name = m.Name,
                         mapType = map.MapType.ToString(),
-                        viewingMode = map.ViewingMode.ToString(),
+                        viewingMode = map.DefaultViewingMode.ToString(),
                         is3D = map.IsScene,
                         wkid = map.SpatialReference?.Wkid,
                         crsName = map.SpatialReference?.Name,
@@ -198,13 +198,13 @@ namespace ArcGISProMcpAddIn.Bridge.Modules
 
             var basemap = basemapStr switch
             {
-                "imagery" => Basemap.Imagery,
+                "imagery" or "satellite" => Basemap.Satellite,
                 "streets" => Basemap.Streets,
                 "darkgray" => Basemap.DarkGray,
-                "lightgray" => Basemap.LightGray,
+                "lightgray" or "gray" => Basemap.Gray,
                 "oceans" => Basemap.Oceans,
                 "terrain" => Basemap.Terrain,
-                "openstreetmap" or "osm" => Basemap.OpenStreetMaps,
+                "openstreetmap" or "osm" => Basemap.OpenStreetMap,
                 "none" => Basemap.None,
                 _ => Basemap.Topographic
             };
